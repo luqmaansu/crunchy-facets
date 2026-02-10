@@ -311,11 +311,16 @@ class FacetSet(metaclass=FacetSetMeta):
             # Forced sequential
             return self._get_all_facets_sequential(filters)
         else:
-            # Auto: UNION when no filters (all dimensions share same WHERE clause)
-            # This reduces N queries to 1 query, eliminating network round-trip overhead
+            # Auto: UNION when no filters AND no extra_fields
+            # UNION requires identical columns across sub-queries, so extra_fields
+            # (which vary per dimension) force sequential mode.
             if not filters:
-                return self._get_all_facets_union()
-            # Fall back to sequential when filters require self-exclusion logic
+                has_extra = any(
+                    self._get_extra_fields(dim) for dim in self.Meta.dimensions
+                )
+                if not has_extra:
+                    return self._get_all_facets_union()
+            # Fall back to sequential when filters or extra_fields present
             return self._get_all_facets_sequential(filters)
 
     def _get_all_facets_sequential(self, filters: dict[str, list] | None) -> dict:

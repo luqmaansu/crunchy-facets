@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "crunchy-facets"
+name = "django-crunchy-facets"
 version = "0.1.0"
 description = "Declarative faceted search framework for Django - define facets in Python, render anywhere"
 readme = "README.md"
@@ -46,9 +46,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/luqmaansu/crunchy-facets"
-Repository = "https://github.com/luqmaansu/crunchy-facets"
-Issues = "https://github.com/luqmaansu/crunchy-facets/issues"
+Homepage = "https://github.com/luqmaansu/django-crunchy-facets"
+Repository = "https://github.com/luqmaansu/django-crunchy-facets"
+Issues = "https://github.com/luqmaansu/django-crunchy-facets/issues"
 
 [project.optional-dependencies]
 test = [

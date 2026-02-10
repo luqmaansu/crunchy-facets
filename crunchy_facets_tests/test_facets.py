@@ -569,7 +569,7 @@ def test_nested_with_filters(client):
 
     response = client.get(
         "/facets/product_facets/product/brand/",
-        {"filters": '{"category": "Electronics"}'},
+        {"filters": '{"category": ["Electronics"]}'},
     )
 
     assert response.status_code == 200
@@ -1290,9 +1290,8 @@ def test_query_count_flat_endpoint(client, django_assert_num_queries):
             price=100 + i,
         )
 
-    # Flat endpoint: should use 1 query per dimension (2 dimensions = 2 queries)
-    # Plus potentially 1 for facetset lookup
-    with django_assert_num_queries(2):
+    # Flat endpoint without filters or extra_fields: UNION optimization = 1 query
+    with django_assert_num_queries(1):
         response = client.get("/facets/product_facets/")
 
     assert response.status_code == 200
@@ -1484,8 +1483,8 @@ def test_query_count_records_dont_affect_queries(client, django_assert_num_queri
             price=100,
         )
 
-    # Flat: 2 queries (regardless of 100 records)
-    with django_assert_num_queries(2):
+    # Flat without filters or extra_fields: UNION optimization = 1 query
+    with django_assert_num_queries(1):
         response = client.get("/facets/product_facets/")
     assert response.status_code == 200
 

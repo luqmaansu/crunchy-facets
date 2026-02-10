@@ -1,4 +1,4 @@
-# crunchy-facets
+# django-crunchy-facets
 
 Declarative faceted search and multi-dimensional aggregation framework for Django.
 
@@ -11,7 +11,7 @@ One FacetSet definition powers filter panels, analytics dashboards, and drill-do
 ## Installation
 
 ```bash
-pip install crunchy-facets
+pip install django-crunchy-facets
 ```
 
 Add to your Django project:
